@@ -144,8 +144,8 @@
             <!-- Further Information -->
             <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
             <ul class="list-disc list-inside space-y-2 text-blue-600">
-                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/n3o-s9_J0A0?autoplay=1">Video: What is Data Quality?</a></li>
-                <li><a href="#" class="hover:underline">Article: The Importance of Data Verification vs. Validation (Placeholder)</a></li>
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/JgLruZQAiUQ?autoplay=1">Video: What is Data Quality?</a></li>
+                <li><a href="https://learnlearn.uk/alevelcs/validation-and-verification/" target="_blank" rel="noopener" class="hover:underline">Article: Validation and Verification (learnlearn.uk)</a></li>
             </ul>
 
             <!-- End-of-Topic Assessment -->
@@ -216,8 +216,8 @@
             <!-- Further Information -->
             <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
             <ul class="list-disc list-inside space-y-2 text-blue-600">
-                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/E-0t47jM_9g?autoplay=1">Video: Quantitative vs. Qualitative Data</a></li>
-                <li><a href="#" class="hover:underline">Article: How to Conduct Effective Surveys (Placeholder)</a></li>
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/4iws9XCyTEk?autoplay=1">Video: Quantitative vs. Qualitative Data</a></li>
+                <li><a href="https://uk.surveymonkey.com/mp/survey-guidelines/" target="_blank" rel="noopener" class="hover:underline">Article: Survey Design Best Practice (SurveyMonkey)</a></li>
             </ul>
 
             <!-- End-of-Topic Assessment -->
@@ -291,8 +291,8 @@
             <!-- Further Information -->
             <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
             <ul class="list-disc list-inside space-y-2 text-blue-600">
-                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/QJ-sA-6G-wA?autoplay=1">Video: Cloud Storage vs. On-Premise</a></li>
-                <li><a href="#" class="hover:underline">Article: Block, File, and Object Storage Explained (Placeholder)</a></li>
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/KtYQfFn68os?autoplay=1">Video: Cloud Storage vs. On-Premise</a></li>
+                <li><a href="https://cloud.google.com/discover/object-vs-block-vs-file-storage" target="_blank" rel="noopener" class="hover:underline">Article: Object, Block and File Storage Compared (Google Cloud)</a></li>
             </ul>
 
             <!-- End-of-Topic Assessment -->
@@ -354,8 +354,8 @@
             <!-- Further Information -->
             <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
             <ul class="list-disc list-inside space-y-2 text-blue-600">
-                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/Y0fB7gW13o8?autoplay=1">Video: An Introduction to Data Wrangling</a></li>
-                <li><a href="#" class="hover:underline">Article: The Importance of Data Cleansing (Placeholder)</a></li>
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/WjwsutIlsE4?autoplay=1">Video: An Introduction to Data Wrangling</a></li>
+                <li><a href="https://www.ibm.com/think/topics/data-cleaning" target="_blank" rel="noopener" class="hover:underline">Article: What Is Data Cleaning and Why It Matters (IBM)</a></li>
             </ul>
 
             <!-- End-of-Topic Assessment -->
@@ -421,7 +421,8 @@
             for (let i = 1; i <= correctAnswers[topic].length; i++) {
                 const questionName = `q${i}`;
                 const selectedAnswer = form.querySelector(`input[name="${questionName}"]:checked`);
-                const feedbackDiv = document.getElementById(`feedback-${questionName}`);
+                const feedbackDiv = form.querySelector(`#feedback-${questionName}`);
+                const correctText = form.querySelector(`input[name="${questionName}"][value="${correctAnswers[topic][i - 1]}"]`).parentElement.textContent.trim().replace(/\.$/, '');
 
                 // Hide any previous feedback
                 feedbackDiv.classList.add('hidden');
@@ -435,7 +436,7 @@
                         feedbackDiv.classList.remove('incorrect', 'hidden');
                         feedbackDiv.classList.add('correct');
                     } else {
-                        feedbackDiv.textContent = 'Incorrect. The correct answer is ' + correctAnswers[topic][i - 1] + '. ' + getDetailedFeedback(topic, i, correctAnswers[topic][i-1]);
+                        feedbackDiv.textContent = 'Incorrect. The correct answer is: ' + correctText + '. ' + getDetailedFeedback(topic, i, correctAnswers[topic][i-1]);
                         feedbackDiv.classList.remove('correct', 'hidden');
                         feedbackDiv.classList.add('incorrect');
                     }
